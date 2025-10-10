@@ -39,8 +39,12 @@ env/
 tudu.db
 
 # Environment Variables
+.env
 .env.local
 .env.*.local
+
+# Keep the example file
+!.env.example
 
 # OS
 .DS_Store
@@ -57,7 +61,12 @@ htmlcov/
 # Temporary files
 *.tmp
 *.bak
+
+# Debug and test files
 debug_imports.py
 test_imports.py
 simple_app.py
 minimal_app.py
+
+# Documentation (keep in repo, but listed here for reference)
+# GITHUB_SETUP.md
