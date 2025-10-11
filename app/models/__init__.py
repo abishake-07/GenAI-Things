@@ -6,16 +6,16 @@ import enum
 from app.base import Base
 
 class TaskStatus(enum.Enum):
-    PENDING = "pending"
-    IN_PROGRESS = "in_progress"
-    COMPLETED = "completed"
-    CANCELLED = "cancelled"
+    pending = "pending"
+    in_progress = "in_progress"
+    completed = "completed"
+    cancelled = "cancelled"
 
 class TaskPriority(enum.Enum):
-    LOW = "low"
-    MEDIUM = "medium"
-    HIGH = "high"
-    URGENT = "urgent"
+    low = "low"
+    medium = "medium"
+    high = "high"
+    urgent = "urgent"
 
 class TransactionType(enum.Enum):
     INCOME = "income"
@@ -41,8 +41,8 @@ class Task(Base):
     id = Column(Integer, primary_key=True, index=True)
     title = Column(String(200), nullable=False, index=True)
     description = Column(Text, nullable=True)
-    status = Column(Enum(TaskStatus), default=TaskStatus.PENDING)
-    priority = Column(Enum(TaskPriority), default=TaskPriority.MEDIUM)
+    status = Column(Enum(TaskStatus), default=TaskStatus.pending)
+    priority = Column(Enum(TaskPriority), default=TaskPriority.medium)
     due_date = Column(DateTime(timezone=True), nullable=True)
     estimated_duration = Column(Integer, nullable=True)  # in minutes
     actual_duration = Column(Integer, nullable=True)  # in minutes
