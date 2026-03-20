@@ -10,20 +10,20 @@
 # Usage:  sbatch run_tutor.sh
 ###############################################################################
 
+#========[ + + + + Requirements + + + + ]========#
+#SBATCH --account=nhr-haloed
+#SBATCH --comment="Course Tutor Streamlit + Ollama"
+#SBATCH --cpus-per-task=4
+#SBATCH --gres=gpu:gtx1080ti:1
 #SBATCH --job-name=course-tutor
-#SBATCH -A <your_allocation>            # TODO: Replace with your project allocation
-#SBATCH --partition=<partition_name>     # TODO: Replace (check `sinfo` for GPU partitions)
+#SBATCH --mem=16G
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
-#SBATCH --cpus-per-task=4
-#SBATCH --mem=16G
-#SBATCH --gres=gpu:1                    # Request 1 GPU for Ollama
-#SBATCH --time=04:00:00
 #SBATCH --output=logs/tutor_%j.log
+#SBATCH --partition=m2_gpu
+#SBATCH --time=04:00:00
 
-###############################################################################
-# Setup
-###############################################################################
+#========[ + + + + Environment + + + + ]========#
 
 # Load Apptainer module
 module load tools/AppTainer
@@ -55,7 +55,7 @@ echo " Started   : $(date)"
 echo ""
 echo " To access the Streamlit UI, run on your LOCAL machine:"
 echo ""
-echo "   ssh -L 8501:$(hostname):8501 <user>@mogon2.zdv.uni-mainz.de"
+echo "   ssh -L 8501:$(hostname):8501 mogon"
 echo ""
 echo " Then open: http://localhost:8501"
 echo "========================================================="
